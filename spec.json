@@ -1,0 +1,74 @@
+{
+  "roles": [
+    { "name": "Admin", "permissions": ["Administrator"], "color": "Red", "hoist": true, "mentionable": true },
+    { "name": "Dev", "permissions": ["ViewChannel", "SendMessages", "ReadMessageHistory", "AttachFiles", "EmbedLinks"], "color": "Blue" },
+    { "name": "QA", "permissions": ["ViewChannel", "SendMessages", "ReadMessageHistory", "AttachFiles", "EmbedLinks"], "color": "Green" }
+  ],
+  "categories": [
+    {
+      "name": "📌 Rascunho",
+      "channels": [
+        { "name": "ideias", "type": "GUILD_TEXT", "topic": "Brainstorm e anotações rápidas" }
+      ]
+    },
+    {
+      "name": "🎯 Projetos",
+      "channels": [
+        { "name": "projeto-exemplo", "type": "GUILD_TEXT", "topic": "Discussões do Projeto Exemplo", "lockedTo": ["Admin", "Dev", "QA"] },
+        { "name": "reuniao-projeto-exemplo", "type": "GUILD_VOICE" }
+      ]
+    },
+    {
+      "name": "📊 Scrum",
+      "channels": [
+        { "name": "daily", "type": "GUILD_TEXT", "topic": "Logs do daily (ontem/hoje/impedimentos)", "lockedTo": ["Admin", "Dev", "QA"] },
+        { "name": "retrospectiva", "type": "GUILD_TEXT", "topic": "Feedback por sprint" }
+      ]
+    },
+    {
+      "name": "🖥 Tecnologias",
+      "channels": [
+        { "name": "frontend", "type": "GUILD_TEXT" },
+        { "name": "backend", "type": "GUILD_TEXT" },
+        { "name": "mobile", "type": "GUILD_TEXT" },
+        { "name": "devops", "type": "GUILD_TEXT" }
+      ]
+    },
+    {
+      "name": "📚 Bibliotecas",
+      "channels": [
+        { "name": "snippets", "type": "GUILD_TEXT", "topic": "Trechos úteis de código" },
+        { "name": "templates", "type": "GUILD_TEXT", "topic": "Boilerplates e estruturas padrão" },
+        { "name": "repos", "type": "GUILD_TEXT", "topic": "Links e padrões de repositórios" }
+      ]
+    },
+    {
+      "name": "📢 Comunicação",
+      "channels": [
+        { "name": "avisos", "type": "GUILD_TEXT", "topic": "Comunicados oficiais" },
+        { "name": "geral", "type": "GUILD_TEXT", "topic": "Conversa livre da equipe" }
+      ]
+    },
+    {
+      "name": "📝 Auditoria",
+      "channels": [
+        { "name": "atas", "type": "GUILD_TEXT", "topic": "Atas de reuniões e decisões" },
+        { "name": "logs-bot", "type": "GUILD_TEXT", "topic": "Logs das ações do bot (debug)" }
+      ]
+    },
+    {
+      "name": "⚙️ Bot Control",
+      "channels": [
+        { "name": "bot-control", "type": "GUILD_TEXT", "topic": "Canal para comandos do bot (apenas Admin)", "lockedTo": ["Admin"] }
+      ]
+    }
+  ],
+  "overwrites": [
+    { "channel": "avisos", "target": "@everyone", "deny": ["SendMessages"] },
+    { "channel": "avisos", "target": "Admin", "allow": ["SendMessages"] },
+    { "channel": "bot-control", "target": "@everyone", "deny": ["ViewChannel"] },
+    { "channel": "bot-control", "target": "Admin", "allow": ["ViewChannel", "SendMessages"] },
+    { "channel": "logs-bot", "target": "@everyone", "deny": ["ViewChannel"] },
+    { "channel": "logs-bot", "target": "Admin", "allow": ["ViewChannel", "SendMessages"] }
+  ]
+}
